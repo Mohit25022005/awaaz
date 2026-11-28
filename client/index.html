@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Awaaz – अपनी आवाज़ उठाएँ</title>
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <!-- ── SCREEN 0: Language Select ───────────────────────────────────── -->
+  <div id="screen-lang" class="screen active" role="main">
+    <div class="logo-block">
+      <div class="logo-icon" aria-hidden="true">🎙️</div>
+      <h1 class="app-name">Awaaz</h1>
+      <p class="tagline">अपनी आवाज़ उठाएँ · Raise Your Voice</p>
+    </div>
+    <p class="instruction">अपनी भाषा चुनें / Choose your language</p>
+    <div class="btn-group">
+      <button class="btn btn-primary btn-lang" data-lang="hi" aria-label="Hindi">
+        हिंदी
+      </button>
+      <button class="btn btn-secondary btn-lang" data-lang="en" aria-label="English">
+        English
+      </button>
+    </div>
+    <button class="btn btn-demo" id="btn-demo" aria-label="Try demo mode">
+      🎭 Try Demo
+    </button>
+    <div id="demo-banner" class="demo-banner hidden" role="alert">
+      🎭 DEMO MODE – Sample data only. No real complaint is filed.
+    </div>
+  </div>
+
+  <!-- ── SCREEN 1: Story / Record ────────────────────────────────────── -->
+  <div id="screen-story" class="screen" role="main">
+    <div class="screen-header">
+      <span class="step-label" id="story-step-label"></span>
+    </div>
+    <p class="prompt-text" id="story-prompt"></p>
+    <div class="transcript-box" id="transcript-box" aria-live="polite" aria-label="Live transcript"></div>
+    <div class="mic-status" id="mic-status" aria-live="assertive"></div>
+    <button class="btn btn-mic" id="btn-mic" aria-label="Start recording">
+      <span class="mic-icon">🎙️</span>
+      <span class="mic-label" id="mic-label"></span>
+    </button>
+    <div class="fallback-box hidden" id="fallback-type">
+      <label for="type-input" id="type-label"></label>
+      <textarea id="type-input" rows="4" placeholder="..."></textarea>
+      <button class="btn btn-primary" id="btn-type-submit"></button>
+    </div>
+    <button class="btn btn-secondary btn-sm" id="btn-story-next" style="margin-top:16px;"></button>
+  </div>
+
+  <!-- ── SCREEN 2: Follow-ups ─────────────────────────────────────────── -->
+  <div id="screen-followup" class="screen" role="main">
+    <p class="prompt-text" id="followup-prompt"></p>
+    <div class="transcript-box" id="followup-transcript" aria-live="polite"></div>
+    <div class="mic-status" id="followup-mic-status" aria-live="assertive"></div>
+    <button class="btn btn-mic" id="followup-btn-mic" aria-label="Answer by voice">
+      <span class="mic-icon">🎙️</span>
+      <span class="mic-label" id="followup-mic-label"></span>
+    </button>
+    <div class="fallback-box hidden" id="followup-type">
+      <label for="followup-input" id="followup-type-label"></label>
+      <input id="followup-input" type="text" />
+      <button class="btn btn-primary" id="followup-type-submit"></button>
+    </div>
+    <div class="followup-progress" id="followup-progress"></div>
+  </div>
+
+  <!-- ── SCREEN 3: Read-back / Confirm ────────────────────────────────── -->
+  <div id="screen-readback" class="screen" role="main">
+    <h2 class="section-title" id="readback-title"></h2>
+    <div class="fields-summary" id="fields-summary"></div>
+    <p class="prompt-text" id="readback-question"></p>
+    <div class="btn-group">
+      <button class="btn btn-confirm" id="btn-confirm-yes"></button>
+      <button class="btn btn-secondary" id="btn-confirm-no"></button>
+    </div>
+    <div class="correction-box hidden" id="correction-box">
+      <p id="correction-prompt"></p>
+      <div class="transcript-box" id="correction-transcript" aria-live="polite"></div>
+      <button class="btn btn-mic" id="correction-btn-mic" aria-label="Correct by voice">
+        <span class="mic-icon">🎙️</span>
+        <span class="mic-label" id="correction-mic-label"></span>
+      </button>
+      <div class="fallback-box hidden" id="correction-type">
+        <input id="correction-input" type="text" />
+        <button class="btn btn-primary" id="correction-type-submit"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCREEN 4: Draft Complaint ────────────────────────────────────── -->
+  <div id="screen-draft" class="screen" role="main">
+    <h2 class="section-title" id="draft-title"></h2>
+    <div class="spoken-summary-box" id="spoken-summary" aria-live="polite"></div>
+    <div class="letter-box" id="letter-box" aria-label="Complaint letter"></div>
+    <div class="disclaimer-box" id="disclaimer-box"></div>
+    <div class="btn-group action-btns">
+      <button class="btn btn-primary" id="btn-whatsapp"></button>
+      <button class="btn btn-secondary" id="btn-print"></button>
+      <button class="btn btn-secondary" id="btn-restart"></button>
+    </div>
+    <div class="next-steps" id="next-steps"></div>
+  </div>
+
+  <!-- ── Loading overlay ───────────────────────────────────────────────── -->
+  <div id="loading-overlay" class="hidden" role="status" aria-label="Processing">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="loading-text"></p>
+  </div>
+
+  <!-- ── Error toast ───────────────────────────────────────────────────── -->
+  <div id="error-toast" class="hidden" role="alert"></div>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
